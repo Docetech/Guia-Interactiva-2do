@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diseño & Desarrollo Web: Miss. Sonia - Aula Interactiva</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins, JetBrains Mono & Kalam -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Kalam:wght@400;700&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        hand: ['Kalam', 'cursive'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#021B54',
+                            900: '#04103B',
+                            800: '#092466',
+                        },
+                        electric: '#0077FF',
+                        cyanNeon: '#00E5FF',
+                        cyanGlow: '#00F2FE',
+                        violetEdu: '#7C4DFF',
+                        purpleEdu: '#8E54E9',
+                        semGreen: '#00C853',
+                        semYellow: '#FFD600',
+                        semRed: '#FF1744',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f4f7ff;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(0, 229, 255, 0.08), transparent 30%),
+                radial-gradient(circle at 85% 90%, rgba(124, 77, 255, 0.08), transparent 35%),
+                radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 26px 26px;
+        }
+
+        /* Animación de partículas flotantes en el Hero */
+        @keyframes floatParticle {
+            0%, 100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.35; }
+            50% { transform: translateY(-22px) translateX(12px) scale(1.25); opacity: 0.85; }
+        }
+        .particle {
+            position: absolute;
+            border-radius: 9999px;
+            pointer-events: none;
+            animation: floatParticle 6s ease-in-out infinite;
+        }
+
+        /* Efecto de brillo (shimmer) al pasar el cursor */
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -75%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+            transform: rotate(25deg);
+            transition: left 0.65s ease;
+        }
+        .btn-shine:hover::after {
+            left: 130%;
+        }
+
+        /* Animación de entrada de secciones */
+        .tab-section {
+            display: none;
+        }
+        .tab-section.active {
+            display: block;
+            animation: sectionIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes sectionIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Tarjetas Flip 3D (Datos Curiosos) */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 210px;
+            transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-front, .flip-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .flip-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Destello de semáforo */
+        .sem-light {
+            transition: all 0.3s ease;
+        }
+        .sem-light.active-green {
+            box-shadow: 0 0 22px #00C853, 0 0 40px rgba(0, 200, 83, 0.5);
+            transform: scale(1.06);
+        }
+        .sem-light.active-yellow {
+            box-shadow: 0 0 22px #FFD600, 0 0 40px rgba(255, 214, 0, 0.5);
+            transform: scale(1.06);
+        }
+        .sem-light.active-red {
+            box-shadow: 0 0 22px #FF1744, 0 0 40px rgba(255, 23, 68, 0.5);
+            transform: scale(1.06);
+        }
+
+        /* Hoja de cuaderno moderna */
+        .notebook-paper {
+            background-color: #fffdf9;
+            background-image:
+                linear-gradient(90deg, transparent 58px, rgba(255, 23, 68, 0.35) 58px, rgba(255, 23, 68, 0.35) 60px, transparent 60px),
+                linear-gradient(rgba(0, 119, 255, 0.12) 1px, transparent 1px);
+            background-size: 100% 34px;
+            line-height: 34px;
+        }
+        @media (max-width: 640px) {
+            .notebook-paper {
+                background-image:
+                    linear-gradient(90deg, transparent 22px, rgba(255, 23, 68, 0.35) 22px, rgba(255, 23, 68, 0.35) 24px, transparent 24px),
+                    linear-gradient(rgba(0, 119, 255, 0.12) 1px, transparent 1px);
+            }
+        }
+
+        /* Acordeón suave */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+
+        /* Colores de sintaxis en bloques de código */
+        .tok-kw { color: #c084fc; font-weight: 600; }
+        .tok-fn { color: #38bdf8; }
+        .tok-str { color: #34d399; }
+        .tok-cmt { color: #64748b; font-style: italic; }
+        .tok-dec { color: #fb923c; }
+        .tok-arg { color: #fde047; }
+
+        /* Destello sutil para chispas/confeti */
+        .confetti-piece {
+            position: fixed;
+            z-index: 100;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #e2e8f0; }
+        ::-webkit-scrollbar-thumb { background: #0077FF; border-radius: 9999px; }
+
+        /* Impresión limpia de cuaderno */
+        @media print {
+            header, aside, .no-print, #toast { display: none !important; }
+            body { background: white !important; }
+            .tab-section { display: none !important; }
+            #sec-cuaderno { display: block !important; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-navy-900 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 border border-cyanNeon/40 pointer-events-none">
+        <i data-lucide="sparkles" class="w-5 h-5 text-cyanNeon"></i>
+        <span id="toast-msg" class="text-sm font-semibold">¡Copiado al portapapeles!</span>
+    </div>
+
+    <!-- Barra Superior -->
+    <header class="sticky top-0 z-40 bg-navy-950/95 backdrop-blur-md border-b border-cyanNeon/20 shadow-lg no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <button onclick="switchSection('inicio')" class="flex items-center gap-3 group text-left">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyanNeon via-electric to-violetEdu flex items-center justify-center text-white shadow-lg shadow-cyanNeon/20 group-hover:scale-105 transition-transform">
+                        <i data-lucide="code-2" class="w-5 h-5"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="font-extrabold text-white text-base sm:text-lg tracking-tight">Python <span class="text-cyanNeon">&amp;</span> Flask</span>
+                        <span class="block text-[10px] font-bold text-cyanGlow uppercase tracking-widest">Aula Interactiva</span>
+                    </div>
+                </button>
+
+                <!-- Controles derechos: Progreso + Sonido + Menú móvil -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- Barra de progreso -->
+                    <div class="hidden md:flex items-center gap-2.5 bg-white/10 px-3.5 py-1.5 rounded-full border border-white/15">
+                        <i data-lucide="trophy" class="w-4 h-4 text-semYellow"></i>
+                        <div class="w-24 h-2 bg-white/20 rounded-full overflow-hidden">
+                            <div id="top-progress-bar" class="h-full bg-gradient-to-r from-cyanNeon via-semGreen to-semYellow transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <span id="top-progress-text" class="text-xs font-bold text-white">0%</span>
+                    </div>
+
+                    <!-- Botón de Sonido -->
+                    <button id="sound-toggle-btn" onclick="toggleSound()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-cyanNeon/40 text-white text-xs font-semibold transition-all" title="Activar o silenciar efectos de sonido">
+                        <i id="sound-icon" data-lucide="volume-2" class="w-4 h-4 text-cyanNeon"></i>
+                        <span id="sound-label" class="hidden sm:inline">Sonido: ON</span>
+                    </button>
+
+                    <!-- Botón menú móvil -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-white hover:bg-white/10 border border-white/20 transition-colors" aria-label="Abrir menú">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú desplegable móvil -->
+        <nav id="mobile-menu" class="hidden lg:hidden bg-navy-900 border-b border-cyanNeon/20 px-4 py-3 space-y-1 shadow-2xl">
+            <button onclick="switchSection('inicio'); toggleMobileMenu()" class="w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10"><i data-lucide="rocket" class="w-4 h-4 text-cyanNeon"></i> 1. Inicio &amp; Python Servidor</button>
+            <button onclick="switchSection('vscode'); toggleMobileMenu()" class="w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10"><i data-lucide="laptop-2" class="w-4 h-4 text-violetEdu"></i> 2. VS Code &amp; Datos Curiosos</button>
+            <button onclick="switchSection('practica'); toggleMobileMenu()" class="w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10"><i data-lucide="terminal" class="w-4 h-4 text-semGreen"></i> 3. Parte Práctica (10 pasos)</button>
+            <button onclick="switchSection('html'); toggleMobileMenu()" class="w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10"><i data-lucide="code" class="w-4 h-4 text-cyanGlow"></i> 4. Etiquetas y Atributos HTML</button>
+            <button onclick="switchSection('cuaderno'); toggleMobileMenu()" class="w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10"><i data-lucide="book-open" class="w-4 h-4 text-semYellow"></i> 5. Contenido para Cuaderno</button>
+            <button onclick="switchSection('errores'); toggleMobileMenu()" class="w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10"><i data-lucide="bug" class="w-4 h-4 text-semRed"></i> 6. Errores Comunes</button>
+            <button onclick="switchSection('evaluacion'); toggleMobileMenu()" class="w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10"><i data-lucide="help-circle" class="w-4 h-4 text-purple-300"></i> 7. Mini Evaluación</button>
+            <button onclick="switchSection('tarea'); toggleMobileMenu()" class="w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10"><i data-lucide="clipboard-check" class="w-4 h-4 text-semGreen"></i> 8. Tarea Final</button>
+        </nav>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full">
+        <div class="flex flex-col lg:flex-row gap-6 lg:gap-8">
+
+            <!-- Navegación Lateral (Escritorio) -->
+            <aside class="hidden lg:block w-72 shrink-0 no-print">
+                <div class="sticky top-24 space-y-5">
+                    <div class="bg-white rounded-3xl p-4 shadow-md shadow-navy-950/5 border border-slate-200/80">
+                        <h3 class="text-[11px] font-bold uppercase tracking-widest text-slate-400 px-3 mb-3">Ruta de Aprendizaje</h3>
+                        <nav class="space-y-1.5" id="sidebar-tabs">
+                            <button data-tab="inicio" onclick="switchSection('inicio')" class="sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all text-left">
+                                <span class="tab-icon w-8 h-8 rounded-xl flex items-center justify-center shrink-0"><i data-lucide="rocket" class="w-4 h-4"></i></span>
+                                <span class="truncate">1. Inicio &amp; Python</span>
+                            </button>
+                            <button data-tab="vscode" onclick="switchSection('vscode')" class="sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all text-left">
+                                <span class="tab-icon w-8 h-8 rounded-xl flex items-center justify-center shrink-0"><i data-lucide="laptop-2" class="w-4 h-4"></i></span>
+                                <span class="truncate">2. VS Code &amp; Curiosidades</span>
+                            </button>
+                            <button data-tab="practica" onclick="switchSection('practica')" class="sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all text-left">
+                                <span class="tab-icon w-8 h-8 rounded-xl flex items-center justify-center shrink-0"><i data-lucide="terminal" class="w-4 h-4"></i></span>
+                                <span class="truncate">3. Parte Práctica</span>
+                            </button>
+                            <button data-tab="html" onclick="switchSection('html')" class="sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all text-left">
+                                <span class="tab-icon w-8 h-8 rounded-xl flex items-center justify-center shrink-0"><i data-lucide="code" class="w-4 h-4"></i></span>
+                                <span class="truncate">4. Etiquetas HTML</span>
+                            </button>
+                            <button data-tab="cuaderno" onclick="switchSection('cuaderno')" class="sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all text-left">
+                                <span class="tab-icon w-8 h-8 rounded-xl flex items-center justify-center shrink-0"><i data-lucide="book-open" class="w-4 h-4"></i></span>
+                                <span class="truncate">5. Para tu Cuaderno</span>
+                            </button>
+                            <button data-tab="errores" onclick="switchSection('errores')" class="sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all text-left">
+                                <span class="tab-icon w-8 h-8 rounded-xl flex items-center justify-center shrink-0"><i data-lucide="bug" class="w-4 h-4"></i></span>
+                                <span class="truncate">6. Errores Comunes</span>
+                            </button>
+                            <button data-tab="evaluacion" onclick="switchSection('evaluacion')" class="sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all text-left">
+                                <span class="tab-icon w-8 h-8 rounded-xl flex items-center justify-center shrink-0"><i data-lucide="help-circle" class="w-4 h-4"></i></span>
+                                <span class="truncate">7. Mini Evaluación</span>
+                            </button>
+                            <button data-tab="tarea" onclick="switchSection('tarea')" class="sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all text-left">
+                                <span class="tab-icon w-8 h-8 rounded-xl flex items-center justify-center shrink-0"><i data-lucide="clipboard-check" class="w-4 h-4"></i></span>
+                                <span class="truncate">8. Tarea Final</span>
+                            </button>
+                        </nav>
+                    </div>
+
+                    <!-- Panel de Progreso -->
+                    <div class="bg-gradient-to-br from-navy-950 to-violetEdu text-white rounded-3xl p-5 shadow-xl relative overflow-hidden">
+                        <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-cyanNeon/20 blur-xl pointer-events-none"></div>
+                        <div class="flex items-center justify-between mb-2 relative z-10">
+                            <span class="text-xs font-bold uppercase tracking-wider text-cyanGlow flex items-center gap-1.5">
+                                <i data-lucide="check-square" class="w-4 h-4"></i> Tu Progreso
+                            </span>
+                            <span id="sidebar-count" class="text-xs font-extrabold text-navy-950 bg-cyanNeon px-2.5 py-0.5 rounded-full">0/6</span>
+                        </div>
+                        <p class="text-xs text-blue-100 mb-3 relative z-10">Marca los pasos completados en la <strong>Parte Práctica</strong>.</p>
+                        <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden mb-3 relative z-10">
+                            <div id="sidebar-progress-bar" class="h-full bg-gradient-to-r from-cyanNeon to-semGreen transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <button onclick="resetChecklist()" class="w-full py-1.5 text-xs font-semibold text-white/80 hover:text-white hover:bg-white/10 rounded-xl border border-white/20 transition-colors relative z-10">
+                            Reiniciar progreso
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Contenido Principal -->
+            <main class="flex-1 min-w-0">
+
+                <!-- =========================================================
+                     1. INICIO & PYTHON EN EL SERVIDOR
+                ========================================================== -->
+                <section id="sec-inicio" class="tab-section active space-y-6">
+                    <!-- Hero Azul Marino Vibrante con Partículas -->
+                    <div class="bg-gradient-to-br from-navy-950 via-navy-900 to-[#063191] text-white rounded-3xl p-7 sm:p-11 shadow-2xl border border-cyanNeon/25 relative overflow-hidden">
+                        <!-- Destellos y partículas flotantes -->
+                        <div class="particle w-3 h-3 bg-cyanNeon top-10 right-16" style="animation-delay: 0s;"></div>
+                        <div class="particle w-2 h-2 bg-semYellow top-28 right-1/3" style="animation-delay: 1.4s;"></div>
+                        <div class="particle w-4 h-4 bg-violetEdu bottom-12 right-24" style="animation-delay: 2.2s;"></div>
+                        <div class="particle w-2.5 h-2.5 bg-cyanGlow bottom-20 left-1/2" style="animation-delay: 0.8s;"></div>
+                        <div class="absolute -top-24 -right-24 w-80 h-80 bg-cyanNeon/20 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="absolute -bottom-24 -left-20 w-72 h-72 bg-violetEdu/30 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <div class="relative z-10 max-w-3xl">
+                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyanNeon/15 border border-cyanNeon/40 text-cyanGlow text-xs font-bold uppercase tracking-wider mb-5">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Módulo Interactivo · Desarrollo Web
+                            </div>
+                            <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-4">
+                                Crea tu Página Web con <span class="text-cyanNeon">Python</span> y <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyanGlow to-emerald-300">Flask</span>
+                            </h1>
+                            <p class="text-blue-100 text-sm sm:text-lg leading-relaxed mb-7">
+                                Aprende paso a paso cómo funciona el servidor, configura tu entorno virtual, domina Visual Studio Code, explora HTML, resuelve errores y supera el reto final con sonidos y animaciones.
+                            </p>
+                            <div class="flex flex-wrap gap-3">
+                                <button onclick="switchSection('practica')" class="btn-shine inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-electric to-cyanNeon hover:brightness-110 text-navy-950 font-extrabold text-sm shadow-lg shadow-cyanNeon/30 transition-all hover:-translate-y-0.5">
+                                    ¡Empezar Parte Práctica! <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="switchSection('evaluacion')" class="btn-shine inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-violetEdu hover:bg-purpleEdu text-white font-bold text-sm shadow-lg shadow-violetEdu/30 transition-all">
+                                    <i data-lucide="help-circle" class="w-4 h-4"></i> Ir al Quiz
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mini Semáforo Interactivo de Autoevaluación -->
+                    <div class="bg-gradient-to-r from-violetEdu to-purpleEdu rounded-3xl p-6 sm:p-8 shadow-xl text-white">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-yellow-200">Semáforo de Aprendizaje</span>
+                                <h2 class="text-xl sm:text-2xl font-extrabold">¿Qué tan listo te sientes hoy?</h2>
+                            </div>
+                            <span id="sem-status-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/20 text-xs font-bold border border-white/30">
+                                Haz clic en un color
+                            </span>
+                        </div>
+                        <div class="grid sm:grid-cols-3 gap-4">
+                            <button onclick="selectSemaforo('green')" id="sem-green" class="sem-light text-left p-4 rounded-2xl bg-white text-slate-800 border-4 border-semGreen flex items-center gap-3.5 hover:scale-[1.02]">
+                                <span class="w-11 h-11 rounded-full bg-semGreen shrink-0 shadow-inner border-2 border-white flex items-center justify-center text-white font-black">V</span>
+                                <div>
+                                    <span class="block font-extrabold text-sm text-semGreen">VERDE</span>
+                                    <span class="text-xs font-medium text-slate-600">¡Listo para programar mi web!</span>
+                                </div>
+                            </button>
+                            <button onclick="selectSemaforo('yellow')" id="sem-yellow" class="sem-light text-left p-4 rounded-2xl bg-white text-slate-800 border-4 border-semYellow flex items-center gap-3.5 hover:scale-[1.02]">
+                                <span class="w-11 h-11 rounded-full bg-semYellow shrink-0 shadow-inner border-2 border-white flex items-center justify-center text-slate-900 font-black">A</span>
+                                <div>
+                                    <span class="block font-extrabold text-sm text-amber-600">AMARILLO</span>
+                                    <span class="text-xs font-medium text-slate-600">Tengo algunas dudas todavía.</span>
+                                </div>
+                            </button>
+                            <button onclick="selectSemaforo('red')" id="sem-red" class="sem-light text-left p-4 rounded-2xl bg-white text-slate-800 border-4 border-semRed flex items-center gap-3.5 hover:scale-[1.02]">
+                                <span class="w-11 h-11 rounded-full bg-semRed shrink-0 shadow-inner border-2 border-white flex items-center justify-center text-white font-black">R</span>
+                                <div>
+                                    <span class="block font-extrabold text-sm text-semRed">ROJO</span>
+                                    <span class="text-xs font-medium text-slate-600">Es mi primera vez con Python.</span>
+                                </div>
+                            </button>
+                        </div>
+                        <p id="sem-message" class="mt-4 text-sm font-semibold text-white bg-navy-950/30 rounded-2xl p-3.5 hidden"></p>
+                    </div>
+
+                    <!-- Frontend vs Backend -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md shadow-navy-950/5 border border-slate-200/80">
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-950 mb-2 flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-electric/15 text-electric flex items-center justify-center"><i data-lucide="layers" class="w-5 h-5"></i></span>
+                            Frontend vs. Backend
+                        </h2>
+                        <p class="text-sm text-slate-600 mb-5">Piensa en una web como un restaurante: el cliente ve el salón (Frontend), pero la magia ocurre en la cocina (Backend).</p>
+                        <div class="grid md:grid-cols-2 gap-5">
+                            <div class="rounded-2xl p-5 bg-gradient-to-br from-sky-50 to-cyan-50 border border-cyanNeon/40">
+                                <div class="flex items-center gap-2 text-navy-950 font-bold mb-2">
+                                    <i data-lucide="monitor" class="w-5 h-5 text-electric"></i> Frontend (Navegador)
+                                </div>
+                                <p class="text-sm text-slate-700 mb-3">Es todo lo que el usuario ve e interactúa: botones, colores, textos, imágenes y animaciones.</p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-950 text-cyanNeon text-xs font-bold">HTML</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-950 text-cyanNeon text-xs font-bold">CSS</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-950 text-cyanNeon text-xs font-bold">JavaScript</span>
+                                </div>
+                            </div>
+                            <div class="rounded-2xl p-5 bg-gradient-to-br from-violet-50 to-purple-50 border border-violetEdu/40">
+                                <div class="flex items-center gap-2 text-navy-950 font-bold mb-2">
+                                    <i data-lucide="server" class="w-5 h-5 text-violetEdu"></i> Backend (Servidor)
+                                </div>
+                                <p class="text-sm text-slate-700 mb-3">Es la lógica oculta que procesa datos, controla las rutas URL y decide qué página enviar al usuario.</p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2.5 py-1 rounded-lg bg-violetEdu text-white text-xs font-bold">Python</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-violetEdu text-white text-xs font-bold">Flask</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-violetEdu text-white text-xs font-bold">Django</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ¿Por qué se usa Python en el servidor? -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md shadow-navy-950/5 border border-slate-200/80">
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-950 mb-5 flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-semGreen/15 text-semGreen flex items-center justify-center"><i data-lucide="zap" class="w-5 h-5"></i></span>
+                            ¿Por qué se usa Python para la parte del servidor?
+                        </h2>
+                        <div class="grid sm:grid-cols-3 gap-4">
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-electric hover:-translate-y-1 transition-all">
+                                <div class="w-10 h-10 rounded-xl bg-electric text-white flex items-center justify-center mb-3"><i data-lucide="book-open-check" class="w-5 h-5"></i></div>
+                                <h3 class="font-bold text-navy-950 text-sm mb-1">Alta Legibilidad</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">Su sintaxis clara y limpia se parece al lenguaje humano, ideal para aprender rápido y evitar errores.</p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-violetEdu hover:-translate-y-1 transition-all">
+                                <div class="w-10 h-10 rounded-xl bg-violetEdu text-white flex items-center justify-center mb-3"><i data-lucide="gauge" class="w-5 h-5"></i></div>
+                                <h3 class="font-bold text-navy-950 text-sm mb-1">Velocidad de Desarrollo</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">Permite levantar un servidor web funcional en menos de 10 líneas de código.</p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-semGreen hover:-translate-y-1 transition-all">
+                                <div class="w-10 h-10 rounded-xl bg-semGreen text-white flex items-center justify-center mb-3"><i data-lucide="boxes" class="w-5 h-5"></i></div>
+                                <h3 class="font-bold text-navy-950 text-sm mb-1">Gran Ecosistema</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">Cuenta con frameworks poderosos como <strong>Flask</strong> y <strong>Django</strong>, además de librerías de IA y datos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     2. VS CODE & DATOS CURIOSOS (TARJETAS FLIP)
+                ========================================================== -->
+                <section id="sec-vscode" class="tab-section space-y-6">
+                    <div class="bg-gradient-to-br from-navy-950 to-navy-800 text-white rounded-3xl p-6 sm:p-9 shadow-xl border border-cyanNeon/25">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-cyanNeon/20 border border-cyanNeon/40 flex items-center justify-center text-cyanNeon">
+                                <i data-lucide="laptop-2" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold">Visual Studio Code (VS Code)</h2>
+                                <p class="text-xs text-cyanGlow font-semibold">El editor favorito para crear páginas web</p>
+                            </div>
+                        </div>
+                        <p class="text-blue-100 text-sm sm:text-base leading-relaxed mb-6">
+                            <strong>Visual Studio Code</strong> es un editor de código fuente gratuito, ligero y multiplataforma creado por Microsoft. Es el puente perfecto entre tus ideas y tu página web porque te permite organizar todas tus carpetas (<code>templates</code>, <code>static</code>), escribir Python y HTML con colores que facilitan la lectura, detectar errores al instante y ejecutar comandos en su <strong>terminal integrada</strong>.
+                        </p>
+                        <div class="grid sm:grid-cols-3 gap-4">
+                            <div class="bg-white/10 rounded-2xl p-4 border border-white/15">
+                                <i data-lucide="folder-kanban" class="w-5 h-5 text-cyanNeon mb-2"></i>
+                                <h4 class="font-bold text-sm mb-1">Explorador visual</h4>
+                                <p class="text-xs text-blue-100">Crea y ordena archivos como <code>app.py</code> e <code>index.html</code> con un clic.</p>
+                            </div>
+                            <div class="bg-white/10 rounded-2xl p-4 border border-white/15">
+                                <i data-lucide="terminal-square" class="w-5 h-5 text-semGreen mb-2"></i>
+                                <h4 class="font-bold text-sm mb-1">Terminal integrada</h4>
+                                <p class="text-xs text-blue-100">Activa tu entorno virtual e instala Flask sin salir del editor.</p>
+                            </div>
+                            <div class="bg-white/10 rounded-2xl p-4 border border-white/15">
+                                <i data-lucide="puzzle" class="w-5 h-5 text-semYellow mb-2"></i>
+                                <h4 class="font-bold text-sm mb-1">Extensiones</h4>
+                                <p class="text-xs text-blue-100">Añade soporte extra para Python, HTML, colores y autocompletado.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjetas Flip: Datos Curiosos -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md shadow-navy-950/5 border border-slate-200/80">
+                        <div class="mb-5">
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-violetEdu">Interactivo · Haz clic en cada tarjeta</span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-navy-950">Datos Curiosos de Python, Flask y la Web</h3>
+                        </div>
+                        <div class="grid md:grid-cols-3 gap-5">
+                            <!-- Card 1 -->
+                            <div class="flip-card" onclick="flipCard(this)">
+                                <div class="flip-inner">
+                                    <div class="flip-front bg-gradient-to-br from-navy-950 to-electric text-white shadow-lg">
+                                        <div class="flex justify-between items-start">
+                                            <span class="px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold">Python</span>
+                                            <i data-lucide="refresh-cw" class="w-4 h-4 text-cyanNeon"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-lg font-extrabold mb-1">¿Por qué se llama Python?</h4>
+                                            <p class="text-xs text-blue-100">Toca para descubrir la respuesta</p>
+                                        </div>
+                                    </div>
+                                    <div class="flip-back bg-gradient-to-br from-cyanNeon to-electric text-navy-950 shadow-lg">
+                                        <span class="text-xs font-extrabold uppercase">¡Sorpresa!</span>
+                                        <p class="text-xs sm:text-sm font-semibold leading-relaxed">No viene de la serpiente. Su creador era fan del grupo de comedia británico <strong>"Monty Python's Flying Circus"</strong>.</p>
+                                        <span class="text-[11px] font-bold opacity-75">Toca para volver</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card 2 -->
+                            <div class="flip-card" onclick="flipCard(this)">
+                                <div class="flip-inner">
+                                    <div class="flip-front bg-gradient-to-br from-violetEdu to-purpleEdu text-white shadow-lg">
+                                        <div class="flex justify-between items-start">
+                                            <span class="px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold">Flask</span>
+                                            <i data-lucide="refresh-cw" class="w-4 h-4 text-yellow-300"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-lg font-extrabold mb-1">¿Cómo nació Flask?</h4>
+                                            <p class="text-xs text-purple-100">Toca para descubrir la respuesta</p>
+                                        </div>
+                                    </div>
+                                    <div class="flip-back bg-gradient-to-br from-semYellow to-amber-400 text-navy-950 shadow-lg">
+                                        <span class="text-xs font-extrabold uppercase">¡Increíble!</span>
+                                        <p class="text-xs sm:text-sm font-semibold leading-relaxed">Nació en 2010 como una <strong>broma del Día de los Inocentes</strong>, pero se volvió tan popular que hoy es uno de los frameworks más usados.</p>
+                                        <span class="text-[11px] font-bold opacity-75">Toca para volver</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card 3 -->
+                            <div class="flip-card" onclick="flipCard(this)">
+                                <div class="flip-inner">
+                                    <div class="flip-front bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-lg">
+                                        <div class="flex justify-between items-start">
+                                            <span class="px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold">Historia Web</span>
+                                            <i data-lucide="refresh-cw" class="w-4 h-4 text-emerald-200"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-lg font-extrabold mb-1">La primera página web</h4>
+                                            <p class="text-xs text-emerald-100">Toca para descubrir la respuesta</p>
+                                        </div>
+                                    </div>
+                                    <div class="flip-back bg-gradient-to-br from-semGreen to-emerald-400 text-navy-950 shadow-lg">
+                                        <span class="text-xs font-extrabold uppercase">Dato Histórico</span>
+                                        <p class="text-xs sm:text-sm font-semibold leading-relaxed">Fue creada en <strong>1991</strong> por Tim Berners-Lee. Era puro texto con enlaces, sin imágenes, sin colores ni animaciones.</p>
+                                        <span class="text-[11px] font-bold opacity-75">Toca para volver</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     3. PARTE PRÁCTICA (10 PASOS EXACTOS)
+                ========================================================== -->
+                <section id="sec-practica" class="tab-section space-y-6">
+                    <div class="bg-gradient-to-r from-navy-950 to-electric text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyanNeon/20 text-cyanGlow text-xs font-bold uppercase tracking-wider mb-2">
+                            <i data-lucide="terminal" class="w-3.5 h-3.5"></i> Guía de 10 Pasos
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold">Parte Práctica: Tu Servidor con Flask</h2>
+                        <p class="text-sm text-blue-100 mt-1">Marca cada paso completado para activar destellos, sonido y llenar tu barra de progreso.</p>
+                    </div>
+
+                    <!-- Pasos 1 y 2 -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md shadow-navy-950/5 border border-slate-200/80">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-2xl bg-electric text-white font-extrabold flex items-center justify-center shadow-md">1</span>
+                                <div>
+                                    <h3 class="text-lg font-bold text-navy-950">Instalar Python y crear tu carpeta</h3>
+                                    <p class="text-xs font-semibold text-electric">Pasos 1 y 2</p>
+                                </div>
+                            </div>
+                            <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-50 hover:bg-emerald-50 border border-slate-200 px-3.5 py-2 rounded-xl select-none">
+                                <input type="checkbox" class="step-checkbox w-4 h-4 accent-semGreen" data-step="1">
+                                <span class="text-xs font-bold text-slate-700">Completado</span>
+                            </label>
+                        </div>
+                        <div class="space-y-3 text-sm text-slate-600">
+                            <p><strong>Paso 1:</strong> Instala Python en tu ordenador desde <a href="https://www.python.org/downloads/" target="_blank" rel="noopener" class="text-electric font-bold hover:underline">python.org/downloads</a>.</p>
+                            <div class="bg-amber-50 border-l-4 border-semYellow p-3.5 rounded-r-xl text-amber-900 text-xs sm:text-sm">
+                                <strong>¡Atención!</strong> En Windows, marca siempre la casilla <code class="bg-white px-1.5 py-0.5 rounded font-mono font-bold">Add Python to PATH</code> durante la instalación.
+                            </div>
+                            <p><strong>Paso 2:</strong> Crea una carpeta para tu proyecto (ej. <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono font-bold text-navy-950">mi_proyecto</code>) y abre una terminal en ella.</p>
+                        </div>
+                    </div>
+
+                    <!-- Paso 3 -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md shadow-navy-950/5 border border-slate-200/80">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-2xl bg-violetEdu text-white font-extrabold flex items-center justify-center shadow-md">2</span>
+                                <div>
+                                    <h3 class="text-lg font-bold text-navy-950">Entorno virtual e instalación de Flask</h3>
+                                    <p class="text-xs font-semibold text-violetEdu">Paso 3</p>
+                                </div>
+                            </div>
+                            <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-50 hover:bg-emerald-50 border border-slate-200 px-3.5 py-2 rounded-xl select-none">
+                                <input type="checkbox" class="step-checkbox w-4 h-4 accent-semGreen" data-step="2">
+                                <span class="text-xs font-bold text-slate-700">Completado</span>
+                            </label>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <p class="text-xs font-bold text-slate-600 mb-1.5">a) Crear entorno virtual:</p>
+                                <div class="bg-navy-900 rounded-2xl overflow-hidden border border-cyanNeon/20">
+                                    <div class="flex justify-between items-center px-4 py-2 bg-navy-950">
+                                        <span class="text-xs font-mono text-cyanNeon">Terminal</span>
+                                        <button onclick="copyText('python -m venv venv', this)" class="text-xs text-white bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg flex items-center gap-1"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar código</button>
+                                    </div>
+                                    <pre class="p-4 text-sm font-mono text-emerald-300 overflow-x-auto"><code>python -m venv venv</code></pre>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-600 mb-1.5">b) Activar entorno virtual (en Windows; si no sale, escribe <code>cmd</code> y vuelve a escribirlo):</p>
+                                <div class="bg-navy-900 rounded-2xl overflow-hidden border border-cyanNeon/20">
+                                    <div class="flex justify-between items-center px-4 py-2 bg-navy-950">
+                                        <span class="text-xs font-mono text-cyanNeon">Terminal</span>
+                                        <button onclick="copyText('venv\\Scripts\\activate', this)" class="text-xs text-white bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg flex items-center gap-1"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar código</button>
+                                    </div>
+                                    <pre class="p-4 text-sm font-mono text-emerald-300 overflow-x-auto"><code>venv\Scripts\activate</code></pre>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-600 mb-1.5">c) Instalar Flask:</p>
+                                <div class="bg-navy-900 rounded-2xl overflow-hidden border border-cyanNeon/20">
+                                    <div class="flex justify-between items-center px-4 py-2 bg-navy-950">
+                                        <span class="text-xs font-mono text-cyanNeon">Terminal (con (venv) activo)</span>
+                                        <button onclick="copyText('pip install Flask', this)" class="text-xs text-white bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg flex items-center gap-1"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar código</button>
+                                    </div>
+                                    <pre class="p-4 text-sm font-mono text-emerald-300 overflow-x-auto"><code>pip install Flask</code></pre>
+                                </div>
+                            </div>
+
+                            <!-- Alerta desplegable PowerShell -->
+                            <div class="rounded-2xl border-2 border-semRed/40 bg-red-50 overflow-hidden">
+                                <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-4 text-left hover:bg-red-100/60 transition-colors">
+                                    <span class="font-bold text-semRed text-xs sm:text-sm flex items-center gap-2">
+                                        <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                                        Ojo: ¿Error de Scripts deshabilitados en PowerShell? (Haz clic aquí)
+                                    </span>
+                                    <i data-lucide="chevron-down" class="w-4 h-4 text-semRed transition-transform duration-300"></i>
+                                </button>
+                                <div class="accordion-content">
+                                    <div class="px-4 pb-4 text-xs sm:text-sm text-slate-700 space-y-2 border-t border-red-200 pt-3">
+                                        <p>Por seguridad, Windows bloquea scripts locales. Para habilitarlo:</p>
+                                        <ol class="list-decimal list-inside space-y-1">
+                                            <li>Abre <strong>PowerShell</strong> como <strong>Administrador</strong>.</li>
+                                            <li>Ejecuta el siguiente comando y presiona Enter:</li>
+                                        </ol>
+                                        <div class="bg-navy-900 rounded-xl overflow-hidden my-2">
+                                            <div class="flex justify-between items-center px-3 py-1.5 bg-navy-950">
+                                                <span class="text-[11px] font-mono text-semYellow">PowerShell (Admin)</span>
+                                                <button onclick="copyText('Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser', this)" class="text-[11px] text-white bg-white/10 px-2 py-0.5 rounded">Copiar</button>
+                                            </div>
+                                            <pre class="p-3 text-xs font-mono text-semYellow overflow-x-auto"><code>Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser</code></pre>
+                                        </div>
+                                        <p>3. Presiona <strong>S</strong> (Sí), luego <strong>Enter</strong> y vuelve a tu terminal para activar <code>(venv)</code>.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pasos 4-6 -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md shadow-navy-950/5 border border-slate-200/80">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-2xl bg-cyanNeon text-navy-950 font-extrabold flex items-center justify-center shadow-md">3</span>
+                                <div>
+                                    <h3 class="text-lg font-bold text-navy-950">Crear <code class="font-mono text-electric">app.py</code> en VS Code</h3>
+                                    <p class="text-xs font-semibold text-electric">Pasos 4, 5 y 6</p>
+                                </div>
+                            </div>
+                            <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-50 hover:bg-emerald-50 border border-slate-200 px-3.5 py-2 rounded-xl select-none">
+                                <input type="checkbox" class="step-checkbox w-4 h-4 accent-semGreen" data-step="3">
+                                <span class="text-xs font-bold text-slate-700">Completado</span>
+                            </label>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-3">Abre tu carpeta en <strong>Visual Studio Code</strong>, crea el archivo <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono font-bold">app.py</code> y escribe el código inicial exacto:</p>
+                        <div class="bg-navy-900 rounded-2xl overflow-hidden border border-cyanNeon/25">
+                            <div class="flex justify-between items-center px-4 py-2.5 bg-navy-950">
+                                <span class="text-xs font-mono text-cyanGlow">app.py (Inicial)</span>
+                                <button onclick="copyById('code-app-1', this)" class="text-xs text-white bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg flex items-center gap-1"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar código</button>
+                            </div>
+                            <pre class="p-5 text-sm font-mono text-slate-100 overflow-x-auto leading-relaxed"><code id="code-app-1-raw" class="hidden">from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def inicio():
+    return "¡Servidor funcionando perfectamente!"
+
+if __name__ == '__main__':
+    app.run(debug=True)</code><code><span class="tok-kw">from</span> flask <span class="tok-kw">import</span> Flask
+
+app = <span class="tok-fn">Flask</span>(__name__)
+
+<span class="tok-dec">@app.route</span>(<span class="tok-str">'/'</span>)
+<span class="tok-kw">def</span> <span class="tok-fn">inicio</span>():
+    <span class="tok-kw">return</span> <span class="tok-str">"¡Servidor funcionando perfectamente!"</span>
+
+<span class="tok-kw">if</span> __name__ == <span class="tok-str">'__main__'</span>:
+    app.<span class="tok-fn">run</span>(<span class="tok-arg">debug</span>=<span class="tok-kw">True</span>)</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Pasos 7-8 -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md shadow-navy-950/5 border border-slate-200/80">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-2xl bg-semGreen text-white font-extrabold flex items-center justify-center shadow-md">4</span>
+                                <div>
+                                    <h3 class="text-lg font-bold text-navy-950">Carpetas <code>templates</code> y <code>static</code></h3>
+                                    <p class="text-xs font-semibold text-semGreen">Pasos 7 y 8</p>
+                                </div>
+                            </div>
+                            <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-50 hover:bg-emerald-50 border border-slate-200 px-3.5 py-2 rounded-xl select-none">
+                                <input type="checkbox" class="step-checkbox w-4 h-4 accent-semGreen" data-step="4">
+                                <span class="text-xs font-bold text-slate-700">Completado</span>
+                            </label>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-3">Crea las carpetas <strong>templates</strong> y <strong>static</strong> dentro de tu proyecto y modifica <code>app.py</code> para cargar tu HTML:</p>
+                        <div class="bg-navy-900 rounded-2xl overflow-hidden border border-cyanNeon/25">
+                            <div class="flex justify-between items-center px-4 py-2.5 bg-navy-950">
+                                <span class="text-xs font-mono text-cyanGlow">app.py (Con render_template y url_for)</span>
+                                <button onclick="copyById('code-app-2', this)" class="text-xs text-white bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg flex items-center gap-1"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar código</button>
+                            </div>
+                            <pre class="p-5 text-sm font-mono text-slate-100 overflow-x-auto leading-relaxed"><code id="code-app-2-raw" class="hidden">from flask import Flask, render_template, url_for
+
+app = Flask(__name__)
+
+@app.route('/')
+def inicio():
+    return render_template('index.html')
+
+if __name__ == '__main__':
+    app.run(debug=True)</code><code><span class="tok-kw">from</span> flask <span class="tok-kw">import</span> Flask, render_template, url_for
+
+app = <span class="tok-fn">Flask</span>(__name__)
+
+<span class="tok-dec">@app.route</span>(<span class="tok-str">'/'</span>)
+<span class="tok-kw">def</span> <span class="tok-fn">inicio</span>():
+    <span class="tok-kw">return</span> <span class="tok-fn">render_template</span>(<span class="tok-str">'index.html'</span>)
+
+<span class="tok-kw">if</span> __name__ == <span class="tok-str">'__main__'</span>:
+    app.<span class="tok-fn">run</span>(<span class="tok-arg">debug</span>=<span class="tok-kw">True</span>)</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Pasos 9-10 -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md shadow-navy-950/5 border border-slate-200/80">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-2xl bg-semYellow text-navy-950 font-extrabold flex items-center justify-center shadow-md">5</span>
+                                <div>
+                                    <h3 class="text-lg font-bold text-navy-950">Crear <code>index.html</code> y guardar tu logo</h3>
+                                    <p class="text-xs font-semibold text-amber-600">Pasos 9 y 10</p>
+                                </div>
+                            </div>
+                            <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-50 hover:bg-emerald-50 border border-slate-200 px-3.5 py-2 rounded-xl select-none">
+                                <input type="checkbox" class="step-checkbox w-4 h-4 accent-semGreen" data-step="5">
+                                <span class="text-xs font-bold text-slate-700">Completado</span>
+                            </label>
+                        </div>
+                        <div class="space-y-3 text-sm text-slate-600">
+                            <p><strong>Paso 9:</strong> Crea el archivo <code>index.html</code> dentro de la carpeta <strong>templates</strong>.</p>
+                            <p><strong>Paso 10:</strong> Descarga una imagen para usarla como logo (ej. <code>logo.png</code>). Aunque la guía inicial menciona guardarla en <code>templates</code>, la <strong>buena práctica en Flask</strong> es guardarla dentro de la carpeta <strong><code>static</code></strong> y enlazarla en HTML con:</p>
+                            <div class="bg-emerald-50 border-l-4 border-semGreen p-3 rounded-r-xl font-mono text-xs text-emerald-900">
+                                &lt;img src="{{ url_for('static', filename='logo.png') }}" alt="Mi Logo"&gt;
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visualizador Interactivo de Carpetas -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md shadow-navy-950/5 border border-slate-200/80">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+                            <h3 class="text-lg font-bold text-navy-950 flex items-center gap-2">
+                                <i data-lucide="folder-tree" class="w-5 h-5 text-electric"></i> Visualizador de Carpetas (Haz clic)
+                            </h3>
+                            <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-50 hover:bg-emerald-50 border border-slate-200 px-3.5 py-2 rounded-xl select-none">
+                                <input type="checkbox" class="step-checkbox w-4 h-4 accent-semGreen" data-step="6">
+                                <span class="text-xs font-bold text-slate-700">¡Proyecto Listo!</span>
+                            </label>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-5 items-center">
+                            <div class="bg-navy-950 rounded-2xl p-5 font-mono text-sm text-white space-y-1.5">
+                                <button onclick="showFileInfo('root')" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-white/10 text-cyanNeon"><i data-lucide="folder-open" class="w-4 h-4"></i> mi_proyecto/</button>
+                                <div class="pl-5 space-y-1.5 border-l border-white/20 ml-4">
+                                    <button onclick="showFileInfo('venv')" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-white/10 text-slate-300"><i data-lucide="folder" class="w-4 h-4"></i> venv/</button>
+                                    <button onclick="showFileInfo('templates')" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-white/10 text-sky-300"><i data-lucide="folder-open" class="w-4 h-4"></i> templates/</button>
+                                    <div class="pl-5 border-l border-white/20 ml-4">
+                                        <button onclick="showFileInfo('index')" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-white/10 text-pink-300"><i data-lucide="file-code" class="w-4 h-4"></i> index.html</button>
+                                    </div>
+                                    <button onclick="showFileInfo('static')" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-white/10 text-emerald-300"><i data-lucide="folder-open" class="w-4 h-4"></i> static/</button>
+                                    <div class="pl-5 border-l border-white/20 ml-4">
+                                        <button onclick="showFileInfo('logo')" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-white/10 text-emerald-200"><i data-lucide="image" class="w-4 h-4"></i> logo.png</button>
+                                    </div>
+                                    <button onclick="showFileInfo('app')" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-white/10 text-semYellow"><i data-lucide="file-code-2" class="w-4 h-4"></i> app.py</button>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 min-h-[180px] flex flex-col justify-center">
+                                <h4 id="info-title" class="font-mono font-bold text-navy-950 text-base mb-2">mi_proyecto/</h4>
+                                <p id="info-desc" class="text-sm text-slate-600 leading-relaxed">Es la carpeta principal de tu proyecto. Contiene el entorno virtual, las carpetas de plantillas y archivos estáticos, y tu servidor Flask.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     4. ETIQUETAS Y ATRIBUTOS HTML (CON VISTA PREVIA "PROBAR")
+                ========================================================== -->
+                <section id="sec-html" class="tab-section space-y-6">
+                    <div class="bg-gradient-to-r from-violetEdu to-electric text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+                        <h2 class="text-2xl sm:text-3xl font-extrabold">Etiquetas y Atributos HTML</h2>
+                        <p class="text-sm text-blue-100 mt-1">Haz clic en <strong>Probar</strong> para ver cómo se dibuja cada etiqueta en tiempo real.</p>
+                    </div>
+
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <!-- Lista de etiquetas -->
+                        <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-200 space-y-3">
+                            <h3 class="font-bold text-navy-950 mb-2">Etiquetas Esenciales</h3>
+                            <div class="space-y-2.5 text-sm">
+                                <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                                    <div><code class="font-mono font-bold text-electric">&lt;h1&gt;Título&lt;/h1&gt;</code><p class="text-xs text-slate-500">Encabezado principal</p></div>
+                                    <button onclick="previewHtml('h1')" class="px-3 py-1.5 rounded-xl bg-navy-950 text-cyanNeon text-xs font-bold hover:brightness-125">Probar</button>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                                    <div><code class="font-mono font-bold text-electric">&lt;p&gt;Párrafo&lt;/p&gt;</code><p class="text-xs text-slate-500">Bloque de texto normal</p></div>
+                                    <button onclick="previewHtml('p')" class="px-3 py-1.5 rounded-xl bg-navy-950 text-cyanNeon text-xs font-bold hover:brightness-125">Probar</button>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                                    <div><code class="font-mono font-bold text-electric">&lt;a href="..."&gt;Enlace&lt;/a&gt;</code><p class="text-xs text-slate-500">Hipervínculo a otra web</p></div>
+                                    <button onclick="previewHtml('a')" class="px-3 py-1.5 rounded-xl bg-navy-950 text-cyanNeon text-xs font-bold hover:brightness-125">Probar</button>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                                    <div><code class="font-mono font-bold text-electric">&lt;img src="..." alt="..."&gt;</code><p class="text-xs text-slate-500">Inserta una imagen</p></div>
+                                    <button onclick="previewHtml('img')" class="px-3 py-1.5 rounded-xl bg-navy-950 text-cyanNeon text-xs font-bold hover:brightness-125">Probar</button>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                                    <div><code class="font-mono font-bold text-electric">&lt;div class="..."&gt;</code><p class="text-xs text-slate-500">Caja contenedora</p></div>
+                                    <button onclick="previewHtml('div')" class="px-3 py-1.5 rounded-xl bg-navy-950 text-cyanNeon text-xs font-bold hover:brightness-125">Probar</button>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                                    <div><code class="font-mono font-bold text-electric">&lt;button&gt;Clic&lt;/button&gt;</code><p class="text-xs text-slate-500">Botón interactivo</p></div>
+                                    <button onclick="previewHtml('button')" class="px-3 py-1.5 rounded-xl bg-navy-950 text-cyanNeon text-xs font-bold hover:brightness-125">Probar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vista previa interactiva -->
+                        <div class="bg-navy-950 rounded-3xl p-6 text-white shadow-xl border border-cyanNeon/30 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-xs font-bold uppercase tracking-widest text-cyanNeon">Vista Previa en Vivo</span>
+                                    <span class="text-xs text-slate-400 font-mono">index.html</span>
+                                </div>
+                                <pre id="html-preview-code" class="bg-black/40 p-4 rounded-2xl text-xs sm:text-sm font-mono text-emerald-300 overflow-x-auto mb-4">&lt;h1&gt;¡Hola Mundo con Flask!&lt;/h1&gt;</pre>
+                            </div>
+                            <div class="bg-white text-slate-900 rounded-2xl p-6 min-h-[140px] flex items-center justify-center" id="html-preview-output">
+                                <h1 class="text-2xl font-black text-navy-950">¡Hola Mundo con Flask!</h1>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Atributos Clave -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200">
+                        <h3 class="font-bold text-navy-950 mb-4">Atributos HTML Clave</h3>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200"><code class="font-mono font-bold text-violetEdu text-sm">href</code><p class="text-slate-600 mt-1">URL de destino en un enlace <code>&lt;a&gt;</code>.</p></div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200"><code class="font-mono font-bold text-violetEdu text-sm">src</code><p class="text-slate-600 mt-1">Ruta de la imagen en <code>&lt;img&gt;</code>.</p></div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200"><code class="font-mono font-bold text-violetEdu text-sm">alt</code><p class="text-slate-600 mt-1">Texto alternativo si no carga la imagen.</p></div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200"><code class="font-mono font-bold text-violetEdu text-sm">class</code><p class="text-slate-600 mt-1">Agrupa elementos para darles estilo CSS.</p></div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200"><code class="font-mono font-bold text-violetEdu text-sm">id</code><p class="text-slate-600 mt-1">Identificador único de un solo elemento.</p></div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200"><code class="font-mono font-bold text-violetEdu text-sm">style</code><p class="text-slate-600 mt-1">Aplica estilos CSS directos a la etiqueta.</p></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     5. CONTENIDO PARA CUADERNO
+                ========================================================== -->
+                <section id="sec-cuaderno" class="tab-section space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4 no-print">
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950">Contenido para el Cuaderno</h2>
+                            <p class="text-sm text-slate-600">Resumen limpio listo para copiar a mano o imprimir.</p>
+                        </div>
+                        <button onclick="window.print()" class="btn-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-navy-950 text-cyanNeon font-bold text-xs shadow-lg hover:brightness-110">
+                            <i data-lucide="printer" class="w-4 h-4"></i> Imprimir resumen
+                        </button>
+                    </div>
+                    <div class="notebook-paper rounded-3xl shadow-md border-2 border-slate-300 pl-10 sm:pl-20 pr-6 sm:pr-10 py-8 text-slate-800 font-hand text-lg sm:text-xl">
+                        <h3 class="text-2xl sm:text-3xl font-bold text-navy-950 underline decoration-cyanNeon decoration-4 mb-4">Tema: Creación de Páginas Web con Python y Flask</h3>
+                        <p><strong class="text-electric">1. Backend con Python:</strong> Es la parte del servidor que procesa rutas y datos. Se usa por su legibilidad, velocidad de desarrollo y gran ecosistema.</p>
+                        <p><strong class="text-electric">2. Flask:</strong> Micro-framework de Python ideal para crear servidores web de forma rápida y sencilla.</p>
+                        <p><strong class="text-electric">3. Entorno Virtual (venv):</strong> Aísla las librerías del proyecto para evitar conflictos.</p>
+                        <p><strong class="text-electric">4. Visual Studio Code:</strong> Editor de código gratuito con explorador de archivos y terminal integrada.</p>
+                        <h4 class="font-bold text-violetEdu mt-4">Comandos esenciales:</h4>
+                        <ul class="list-disc pl-6 font-mono text-sm sm:text-base text-navy-950">
+                            <li>python -m venv venv  (crear entorno)</li>
+                            <li>venv\Scripts\activate  (activar entorno)</li>
+                            <li>pip install Flask  (instalar Flask)</li>
+                            <li>python app.py  (encender servidor)</li>
+                        </ul>
+                        <h4 class="font-bold text-violetEdu mt-4">Carpetas en Flask:</h4>
+                        <ul class="list-disc pl-6">
+                            <li><strong>templates/</strong> → Archivos HTML (<code>index.html</code>).</li>
+                            <li><strong>static/</strong> → Logos, imágenes y archivos CSS.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     6. ERRORES COMUNES
+                ========================================================== -->
+                <section id="sec-errores" class="tab-section space-y-6">
+                    <div class="bg-gradient-to-r from-semRed to-rose-600 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+                        <h2 class="text-2xl sm:text-3xl font-extrabold flex items-center gap-2"><i data-lucide="bug" class="w-7 h-7"></i> Errores Comunes y Soluciones</h2>
+                        <p class="text-sm text-red-100 mt-1">Haz clic en cualquier error para desplegar la solución paso a paso.</p>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-slate-50">
+                                <span class="font-bold text-navy-950 text-sm">1. Script deshabilitado en PowerShell</span>
+                                <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+                            </button>
+                            <div class="accordion-content"><div class="px-5 pb-5 text-sm text-slate-600 border-t border-slate-100 pt-3">Abre PowerShell como <strong>Administrador</strong> y ejecuta <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser</code>. Presiona <strong>S</strong> y Enter.</div></div>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-slate-50">
+                                <span class="font-bold text-navy-950 text-sm">2. ModuleNotFoundError: No module named 'flask'</span>
+                                <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+                            </button>
+                            <div class="accordion-content"><div class="px-5 pb-5 text-sm text-slate-600 border-t border-slate-100 pt-3">Activa tu entorno virtual con <code>venv\Scripts\activate</code>, asegúrate de ver <strong>(venv)</strong> al inicio y ejecuta <code>pip install Flask</code>.</div></div>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-slate-50">
+                                <span class="font-bold text-navy-950 text-sm">3. TemplateNotFound: index.html</span>
+                                <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+                            </button>
+                            <div class="accordion-content"><div class="px-5 pb-5 text-sm text-slate-600 border-t border-slate-100 pt-3">Verifica que la carpeta se llame exactamente <strong>templates</strong> (en minúsculas y plural) y que <code>index.html</code> esté dentro de ella.</div></div>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-slate-50">
+                                <span class="font-bold text-navy-950 text-sm">4. Address already in use (Puerto ocupado)</span>
+                                <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+                            </button>
+                            <div class="accordion-content"><div class="px-5 pb-5 text-sm text-slate-600 border-t border-slate-100 pt-3">Ya hay otro servidor encendido en el puerto 5000. Cierra la otra terminal (o presiona <code>Ctrl + C</code>) y vuelve a ejecutar <code>python app.py</code>.</div></div>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-slate-50">
+                                <span class="font-bold text-navy-950 text-sm">5. IndentationError (Error de sangría en Python)</span>
+                                <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+                            </button>
+                            <div class="accordion-content"><div class="px-5 pb-5 text-sm text-slate-600 border-t border-slate-100 pt-3">Python exige exactamente 4 espacios (o un <code>Tab</code>) dentro de funciones <code>def</code> y bloques <code>if</code>. Revisa que <code>return</code> y <code>app.run</code> estén bien alineados.</div></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     7. MINI EVALUACIÓN (5 PREGUNTAS + CONFETI)
+                ========================================================== -->
+                <section id="sec-evaluacion" class="tab-section space-y-6">
+                    <div class="bg-gradient-to-r from-navy-950 via-violetEdu to-electric text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+                        <h2 class="text-2xl sm:text-3xl font-extrabold">Mini Evaluación (5 Preguntas)</h2>
+                        <p class="text-sm text-blue-100 mt-1">Responde con atención. ¡Si obtienes 4 o 5 aciertos habrá lluvia de confeti y fanfarria!</p>
+                        <div class="w-full h-3 bg-white/20 rounded-full overflow-hidden mt-4">
+                            <div id="quiz-score-bar" class="h-full bg-gradient-to-r from-semYellow via-cyanNeon to-semGreen transition-all duration-700" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div id="quiz-container" class="space-y-4"></div>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="gradeQuiz()" class="btn-shine px-6 py-3.5 rounded-2xl bg-gradient-to-r from-electric to-violetEdu text-white font-bold text-sm shadow-lg">Verificar Respuestas</button>
+                        <button onclick="resetQuiz()" class="px-5 py-3.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm">Reintentar</button>
+                    </div>
+                    <div id="quiz-result" class="hidden rounded-3xl p-6 border-2 text-center"></div>
+                </section>
+
+                <!-- =========================================================
+                     8. TAREA FINAL
+                ========================================================== -->
+                <section id="sec-tarea" class="tab-section space-y-6">
+                    <div class="bg-gradient-to-br from-semGreen to-teal-600 text-white rounded-3xl p-7 sm:p-10 shadow-xl">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase mb-3"><i data-lucide="flag" class="w-3.5 h-3.5"></i> Reto Final</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold mb-2">Tu Primera Página Web con Flask</h2>
+                        <p class="text-emerald-50 text-sm sm:text-base max-w-2xl">Crea una página web sobre tu tema favorito (videojuegos, deportes, música o tu portafolio) aplicando todo lo aprendido en clase.</p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200 space-y-3 text-sm text-slate-700">
+                        <h3 class="text-lg font-bold text-navy-950 mb-2">Lista de verificación para entregar:</h3>
+                        <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer"><input type="checkbox" class="w-4 h-4 accent-semGreen" onchange="playClick()"><span>Entorno virtual <code>venv</code> creado y Flask instalado.</span></label>
+                        <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer"><input type="checkbox" class="w-4 h-4 accent-semGreen" onchange="playClick()"><span>Archivo <code>app.py</code> usando <code>render_template('index.html')</code>.</span></label>
+                        <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer"><input type="checkbox" class="w-4 h-4 accent-semGreen" onchange="playClick()"><span><code>templates/index.html</code> con mínimo 5 etiquetas HTML distintas.</span></label>
+                        <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer"><input type="checkbox" class="w-4 h-4 accent-semGreen" onchange="playClick()"><span>Logo guardado en <code>static/</code> y enlazado con <code>url_for</code>.</span></label>
+                        <div class="pt-4">
+                            <button onclick="missionComplete()" class="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-navy-950 via-violetEdu to-electric text-white font-extrabold text-sm shadow-xl hover:scale-[1.02] transition-transform">
+                                <i data-lucide="party-popper" class="w-5 h-5 text-semYellow"></i> ¡Misión Cumplida!
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Pie de página -->
+    <footer class="bg-navy-950 text-blue-200 mt-12 py-6 border-t border-cyanNeon/20 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+            <p><strong>Python &amp; Flask</strong> · Aula Interactiva de Desarrollo Web</p>
+            <p>Diseñado con destellos, color y sonido para aprender mejor.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript + Web Audio API -->
+    <script>
+        lucide.createIcons();
+
+        // ==========================================
+        // 1. WEB AUDIO API (Efectos de sonido suaves)
+        // ==========================================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function getAudioCtx() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playTone(freq, duration = 0.12, type = 'sine', vol = 0.08, delay = 0) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+                gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(ctx.currentTime + delay);
+                osc.stop(ctx.currentTime + delay + duration);
+            } catch (e) {}
+        }
+
+        function playClick() { playTone(520, 0.07, 'sine', 0.06); }
+        function playTab() { playTone(440, 0.08, 'triangle', 0.06); playTone(660, 0.09, 'sine', 0.05, 0.04); }
+        function playCopy() { playTone(740, 0.08, 'sine', 0.06); playTone(980, 0.12, 'sine', 0.06, 0.06); }
+        function playSuccess() {
+            playTone(523.25, 0.12, 'triangle', 0.08, 0);
+            playTone(659.25, 0.12, 'triangle', 0.08, 0.09);
+            playTone(783.99, 0.18, 'triangle', 0.08, 0.18);
+            playTone(1046.5, 0.28, 'sine', 0.09, 0.27);
+        }
+        function playError() {
+            playTone(260, 0.15, 'sawtooth', 0.05, 0);
+            playTone(210, 0.2, 'sawtooth', 0.05, 0.12);
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const label = document.getElementById('sound-label');
+            const icon = document.getElementById('sound-icon');
+            label.textContent = soundEnabled ? 'Sonido: ON' : 'Sonido: OFF';
+            icon.setAttribute('data-lucide', soundEnabled ? 'volume-2' : 'volume-x');
+            lucide.createIcons();
+            if (soundEnabled) playClick();
+        }
+
+        // ==========================================
+        // 2. CONFETI CELEBRATORIO
+        // ==========================================
+        function launchConfetti(count = 65) {
+            const colors = ['#00E5FF', '#0077FF', '#7C4DFF', '#00C853', '#FFD600', '#FF1744'];
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti-piece';
+                const size = 6 + Math.random() * 7;
+                el.style.width = size + 'px';
+                el.style.height = (size * 1.4) + 'px';
+                el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.top = '-10px';
+                el.style.borderRadius = '2px';
+                el.style.animationDuration = (2.2 + Math.random() * 2) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 4500);
+            }
+        }
+
+        // ==========================================
+        // 3. NAVEGACIÓN POR PESTAÑAS
+        // ==========================================
+        function switchSection(id) {
+            document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById('sec-' + id);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.sidebar-btn').forEach(btn => {
+                const active = btn.dataset.tab === id;
+                const iconWrap = btn.querySelector('.tab-icon');
+                if (active) {
+                    btn.className = 'sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold transition-all text-left bg-navy-950 text-white shadow-lg shadow-navy-950/20';
+                    iconWrap.className = 'tab-icon w-8 h-8 rounded-xl flex items-center justify-center shrink-0 bg-cyanNeon text-navy-950';
+                } else {
+                    btn.className = 'sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all text-left text-slate-600 hover:bg-slate-100';
+                    iconWrap.className = 'tab-icon w-8 h-8 rounded-xl flex items-center justify-center shrink-0 bg-slate-100 text-slate-500';
+                }
+            });
+            playTab();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+            playClick();
+        }
+
+        // ==========================================
+        // 4. SEMÁFORO DE AUTOEVALUACIÓN
+        // ==========================================
+        function selectSemaforo(color) {
+            ['green', 'yellow', 'red'].forEach(c => {
+                document.getElementById('sem-' + c).classList.remove('active-' + c);
+            });
+            document.getElementById('sem-' + color).classList.add('active-' + color);
+            const msg = document.getElementById('sem-message');
+            const badge = document.getElementById('sem-status-badge');
+            msg.classList.remove('hidden');
+
+            if (color === 'green') {
+                badge.textContent = '¡Nivel Verde!';
+                msg.textContent = '¡Genial! Estás listo para la Parte Práctica. Ve directo a la sección 3 y enciende tu servidor Flask.';
+                playSuccess();
+            } else if (color === 'yellow') {
+                badge.textContent = 'Nivel Amarillo';
+                msg.textContent = '¡Sin problema! Repasa la sección de VS Code y los Errores Comunes para despejar cualquier duda.';
+                playTone(550, 0.14, 'triangle', 0.07);
+            } else {
+                badge.textContent = 'Nivel Rojo';
+                msg.textContent = '¡Todos empezamos desde cero! Sigue cada paso con calma y usa la Hoja de Cuaderno para anotar lo clave.';
+                playClick();
+            }
+        }
+
+        // ==========================================
+        // 5. TARJETAS FLIP, TOAST & COPIAR CÓDIGO
+        // ==========================================
+        function flipCard(card) {
+            card.classList.toggle('flipped');
+            playTone(620, 0.07, 'sine', 0.05);
+        }
+
+        let toastTimer;
+        function showToast(text) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = text;
+            t.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('translate-y-24', 'opacity-0'), 2200);
+        }
+
+        function copyText(text, btn) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                playCopy();
+                showToast('¡Copiado!');
+                if (btn) {
+                    const old = btn.innerHTML;
+                    btn.innerHTML = '¡Copiado!';
+                    setTimeout(() => { btn.innerHTML = old; lucide.createIcons(); }, 1500);
+                }
+            } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        function copyById(id, btn) {
+            const el = document.getElementById(id + '-raw');
+            if (el) copyText(el.textContent, btn);
+        }
+
+        // ==========================================
+        // 6. ACORDEÓN & VISUALIZADOR DE CARPETAS
+        // ==========================================
+        function toggleAccordion(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('[data-lucide="chevron-down"]');
+            const open = content.style.maxHeight && content.style.maxHeight !== '0px';
+            content.style.maxHeight = open ? null : content.scrollHeight + 'px';
+            if (icon) icon.style.transform = open ? 'rotate(0deg)' : 'rotate(180deg)';
+            playClick();
+        }
+
+        const fileInfo = {
+            root: ['mi_proyecto/', 'Es la carpeta principal de tu proyecto. Contiene el entorno virtual, las carpetas de plantillas y archivos estáticos, y tu servidor Flask.'],
+            venv: ['venv/', 'Tu entorno virtual aislado. Aquí se instala Flask sin afectar otras instalaciones de Python.'],
+            templates: ['templates/', 'Carpeta obligatoria para Flask donde se guardan todas tus páginas HTML.'],
+            index: ['templates/index.html', 'Página HTML principal que se muestra al entrar a la ruta /.'],
+            static: ['static/', 'Carpeta para imágenes, logos, archivos CSS y JavaScript.'],
+            logo: ['static/logo.png', 'Tu logo guardado correctamente para enlazarlo con url_for.'],
+            app: ['app.py', 'Archivo principal del servidor Flask donde defines rutas y ejecutas app.run(debug=True).']
+        };
+        function showFileInfo(key) {
+            const d = fileInfo[key];
+            if (!d) return;
+            document.getElementById('info-title').textContent = d[0];
+            document.getElementById('info-desc').textContent = d[1];
+            playClick();
+        }
+
+        // ==========================================
+        // 7. VISTA PREVIA HTML ("PROBAR")
+        // ==========================================
+        const htmlPreviews = {
+            h1: { code: '<h1>¡Hola Mundo con Flask!</h1>', out: '<h1 class="text-2xl font-black text-navy-950">¡Hola Mundo con Flask!</h1>' },
+            p: { code: '<p>Este es un párrafo en mi primera página web.</p>', out: '<p class="text-slate-700 text-sm">Este es un párrafo en mi primera página web.</p>' },
+            a: { code: '<a href="https://python.org" target="_blank">Visitar Python.org</a>', out: '<a href="https://python.org" target="_blank" class="text-electric font-bold underline">Visitar Python.org ↗</a>' },
+            img: { code: '<img src="logo.png" alt="Logo del proyecto">', out: '<div class="flex flex-col items-center"><div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyanNeon to-electric flex items-center justify-center text-navy-950 font-black">LOGO</div><span class="text-xs text-slate-500 mt-1">alt="Logo del proyecto"</span></div>' },
+            div: { code: '<div class="tarjeta">Soy una caja contenedora</div>', out: '<div class="px-5 py-3 rounded-2xl bg-violetEdu/15 border-2 border-violetEdu text-violetEdu font-bold text-sm">Soy una caja contenedora</div>' },
+            button: { code: '<button>¡Haz clic aquí!</button>', out: '<button onclick="playSuccess()" class="px-5 py-2.5 rounded-xl bg-semGreen text-white font-bold text-sm shadow-md hover:brightness-110">¡Haz clic aquí!</button>' }
+        };
+        function previewHtml(tag) {
+            const p = htmlPreviews[tag];
+            if (!p) return;
+            document.getElementById('html-preview-code').textContent = p.code;
+            document.getElementById('html-preview-output').innerHTML = p.out;
+            playCopy();
+        }
+
+        // ==========================================
+        // 8. CHECKLIST DE PROGRESO (localStorage)
+        // ==========================================
+        const checkboxes = document.querySelectorAll('.step-checkbox');
+        function updateProgress(triggerSound = false) {
+            let checked = 0;
+            const state = {};
+            checkboxes.forEach(cb => {
+                if (cb.checked) checked++;
+                state[cb.dataset.step] = cb.checked;
+            });
+            const pct = Math.round((checked / checkboxes.length) * 100);
+            document.getElementById('top-progress-bar').style.width = pct + '%';
+            document.getElementById('top-progress-text').textContent = pct + '%';
+            document.getElementById('sidebar-progress-bar').style.width = pct + '%';
+            document.getElementById('sidebar-count').textContent = `${checked}/${checkboxes.length}`;
+            try { localStorage.setItem('flask_v3_progress', JSON.stringify(state)); } catch (e) {}
+            if (triggerSound) {
+                playSuccess();
+                if (pct === 100) launchConfetti(50);
+            }
+        }
+        function resetChecklist() {
+            checkboxes.forEach(cb => cb.checked = false);
+            updateProgress(false);
+            showToast('Progreso reiniciado');
+            playClick();
+        }
+        checkboxes.forEach(cb => cb.addEventListener('change', () => updateProgress(cb.checked)));
+
+        // ==========================================
+        // 9. MINI EVALUACIÓN (5 PREGUNTAS)
+        // ==========================================
+        const quizData = [
+            { q: '1. ¿Qué función cumple Python con Flask en una página web?', opts: ['Diseñar únicamente los colores', 'Funcionar en el servidor (Backend) procesando rutas', 'Reemplazar el navegador'], ans: 1, exp: 'Python con Flask controla el Backend (servidor).' },
+            { q: '2. ¿Para qué sirve el entorno virtual (venv)?', opts: ['Aislar las librerías del proyecto', 'Acelerar el Wi-Fi', 'Dibujar imágenes'], ans: 0, exp: 'Evita conflictos entre librerías de distintos proyectos.' },
+            { q: '3. ¿Qué comando instala Flask en la terminal?', opts: ['run flask', 'pip install Flask', 'flask start'], ans: 1, exp: 'pip install Flask descarga e instala el framework.' },
+            { q: '4. ¿En qué carpeta se guarda el archivo index.html?', opts: ['static/', 'venv/', 'templates/'], ans: 2, exp: 'render_template() busca siempre dentro de templates/.' },
+            { q: '5. ¿Qué atributo HTML indica la ruta de una imagen en <img>?', opts: ['href', 'src', 'lang'], ans: 1, exp: 'src significa source (origen o ruta del archivo).' }
+        ];
+
+        function renderQuiz() {
+            document.getElementById('quiz-container').innerHTML = quizData.map((it, i) => `
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <p class="font-bold text-navy-950 text-sm mb-3">${it.q}</p>
+                    <div class="space-y-2">
+                        ${it.opts.map((o, oi) => `
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-blue-50/50 cursor-pointer text-sm">
+                                <input type="radio" name="qz-${i}" value="${oi}" class="w-4 h-4 accent-electric" onchange="playClick()">
+                                <span>${o}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <p id="qz-fb-${i}" class="hidden mt-3 text-xs font-semibold p-3 rounded-xl"></p>
+                </div>
+            `).join('');
+        }
+
+        function gradeQuiz() {
+            let score = 0;
+            quizData.forEach((it, i) => {
+                const sel = document.querySelector(`input[name="qz-${i}"]:checked`);
+                const fb = document.getElementById(`qz-fb-${i}`);
+                fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'bg-red-50', 'text-red-800');
+                if (sel && Number(sel.value) === it.ans) {
+                    score++;
+                    fb.textContent = '✅ ¡Correcto! ' + it.exp;
+                    fb.classList.add('bg-emerald-50', 'text-emerald-800');
+                } else {
+                    fb.textContent = '❌ Incorrecto. ' + it.exp;
+                    fb.classList.add('bg-red-50', 'text-red-800');
+                }
+            });
+            const pct = (score / quizData.length) * 100;
+            document.getElementById('quiz-score-bar').style.width = pct + '%';
+            const res = document.getElementById('quiz-result');
+            res.classList.remove('hidden', 'bg-emerald-50', 'border-semGreen', 'text-emerald-900', 'bg-amber-50', 'border-semYellow', 'text-amber-900');
+            if (score >= 4) {
+                res.classList.add('bg-emerald-50', 'border-semGreen', 'text-emerald-900');
+                res.innerHTML = `<p class="text-2xl font-black mb-1">🎉 ¡Excelente! ${score}/5</p><p class="text-sm">¡Dominas los fundamentos de Python y Flask!</p>`;
+                playSuccess();
+                launchConfetti(80);
+            } else {
+                res.classList.add('bg-amber-50', 'border-semYellow', 'text-amber-900');
+                res.innerHTML = `<p class="text-2xl font-black mb-1">📚 Tu puntaje: ${score}/5</p><p class="text-sm">Repasa las explicaciones y vuelve a intentarlo.</p>`;
+                playError();
+            }
+        }
+
+        function resetQuiz() {
+            renderQuiz();
+            document.getElementById('quiz-score-bar').style.width = '0%';
+            document.getElementById('quiz-result').classList.add('hidden');
+            playClick();
+        }
+
+        function missionComplete() {
+            playSuccess();
+            launchConfetti(90);
+            showToast('🎉 ¡Misión cumplida! Excelente trabajo');
+        }
+
+        // Inicialización
+        try {
+            const saved = JSON.parse(localStorage.getItem('flask_v3_progress'));
+            if (saved) checkboxes.forEach(cb => { if (saved[cb.dataset.step]) cb.checked = true; });
+        } catch (e) {}
+        updateProgress(false);
+        renderQuiz();
+        switchSection('inicio');
+    </script>
+</body>
+</html>
